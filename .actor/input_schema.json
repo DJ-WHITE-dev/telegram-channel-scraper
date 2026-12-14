@@ -1,0 +1,56 @@
+{
+  "title": "Telegram Channel Scraper & Monitor",
+  "description": "Reads the public web preview of Telegram channels. No Telegram account, phone number or API keys are needed.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "channels": {
+      "title": "Channels",
+      "type": "array",
+      "description": "Public channel usernames or links, for example durov, @telegram or https://t.me/telegram. Private channels and invite links cannot be read.",
+      "editor": "stringList",
+      "prefill": ["telegram"]
+    },
+    "maxMessagesPerChannel": {
+      "title": "Max posts per channel",
+      "type": "integer",
+      "description": "Newest posts first. The run stops for a channel when this many posts are collected.",
+      "default": 100,
+      "minimum": 1,
+      "maximum": 100000
+    },
+    "searchQuery": {
+      "title": "Keyword search (optional)",
+      "type": "string",
+      "description": "Return only posts that match this keyword or phrase, using Telegram's own in-channel search. Leave empty to get all posts.",
+      "editor": "textfield"
+    },
+    "dateFrom": {
+      "title": "Only posts since (optional)",
+      "type": "string",
+      "description": "Stop at posts older than this date (UTC), for example 2026-12-01.",
+      "editor": "datepicker"
+    },
+    "onlyNewMessages": {
+      "title": "Monitor mode: only posts published since the previous run",
+      "type": "boolean",
+      "description": "The Actor remembers the newest post it returned for every channel (and keyword) and next time returns only newer ones. Combine with a schedule and a webhook to get alerts.",
+      "default": false,
+      "sectionCaption": "Monitoring"
+    },
+    "includeChannelInfo": {
+      "title": "Add channel info",
+      "type": "boolean",
+      "description": "Adds one item per channel with its title, description and subscriber count.",
+      "default": true,
+      "sectionCaption": "Output and network"
+    },
+    "proxyConfiguration": {
+      "title": "Proxy (optional)",
+      "type": "object",
+      "description": "Usually not needed. Use a proxy only if you scrape many channels in one run and see retries in the log.",
+      "editor": "proxy"
+    }
+  },
+  "required": ["channels"]
+}

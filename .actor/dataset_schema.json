@@ -1,0 +1,23 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Posts",
+      "transformation": { "fields": ["channel", "messageId", "date", "text", "views", "url", "mediaTypes", "type"] },
+      "display": {
+        "component": "table",
+        "properties": {
+          "channel": { "label": "Channel", "format": "text" },
+          "messageId": { "label": "ID", "format": "number" },
+          "date": { "label": "Date", "format": "date" },
+          "text": { "label": "Text", "format": "text" },
+          "views": { "label": "Views", "format": "number" },
+          "url": { "label": "Link", "format": "link" },
+          "mediaTypes": { "label": "Media", "format": "array" },
+          "type": { "label": "Type", "format": "text" }
+        }
+      }
+    }
+  }
+}

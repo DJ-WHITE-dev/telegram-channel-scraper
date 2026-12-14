@@ -1,0 +1,14 @@
+{
+  "actorSpecification": 1,
+  "name": "telegram-channel-scraper-monitor",
+  "title": "Telegram Channel Scraper & Monitor (no login)",
+  "description": "Scrape posts from public Telegram channels without an account or API keys: text, views, reactions, media, links, forwards. Keyword search inside a channel and a monitor mode that returns only posts published since the previous run.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "input": "./input_schema.json",
+  "storages": { "dataset": "./dataset_schema.json" },
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 1024
+}
